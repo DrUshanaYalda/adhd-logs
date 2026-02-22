@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Monitoring System</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    line-height: 1.6;
+}
+
+h1, h2 {
+    margin-bottom: 10px;
+}
+
+.section {
+    display: none;
+    margin-bottom: 40px;
+}
+
+.active {
+    display: block;
+}
+
+textarea, input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0 12px 0;
+    font-size: 16px;
+}
+
+label {
+    font-weight: bold;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    font-size: 16px;
+}
+
+.nav-buttons {
+    margin-bottom: 20px;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .active, .active * {
+        visibility: visible;
+    }
+    .active {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<h1 id="title">Monitoring System</h1>
+
+<div class="nav-buttons">
+    <button onclick="setLang('ar')">Arabic</button>
+    <button onclick="setLang('en')">English</button>
+    <button onclick="showSection('baseline')">Baseline</button>
+    <button onclick="showSection('daily')">Daily Log</button>
+    <button onclick="showSection('self')">Self Weekly</button>
+    <button onclick="showSection('husband')">Husband Weekly</button>
+    <button onclick="showSection('daughter')">Daughter Weekly</button>
+    <button onclick="showSection('consolidation')">Consolidation</button>
+    <button onclick="window.print()">Print Current</button>
+</div>
+
+<!-- BASELINE -->
+<div id="baseline" class="section active">
+<h2>Baseline Summary</h2>
+<label>Date:</label><input type="text">
+<label>Fluoxetine reduced on:</label><input type="text">
+<label>Sleep stable (Yes/No):</label><input type="text">
+<label>No psychosis (Yes/No):</label><input type="text">
+<label>Walking pattern observed:</label><textarea></textarea>
+</div>
+
+<!-- DAILY -->
+<div id="daily" class="section">
+<h2>Daily Log</h2>
+<label>Date:</label><input type="text">
+<label>Sleep Hours:</label><input type="number">
+<label>Anxiety (0-10):</label><input type="number">
+<label>Irritability (0-10):</label><input type="number">
+<label>Motor Urge (0-10):</label><input type="number">
+<label>Walking Episodes:</label><input type="number">
+<label>Longest Walking (min):</label><input type="number">
+<label>BP:</label><input type="text">
+<label>Pulse:</label><input type="number">
+</div>
+
+<!-- SELF WEEKLY -->
+<div id="self" class="section">
+<h2>Self Weekly Assessment</h2>
+<label>Inattention Total (0-27):</label><input type="number">
+<label>Impulsivity Total (0-27):</label><input type="number">
+<label>Anxiety Mean (0-10):</label><input type="number">
+<label>Irritability Mean (0-10):</label><input type="number">
+<label>Motor Urge Mean (0-10):</label><input type="number">
+<label>Voices (0-3):</label><input type="number">
+<label>Sleep Avg:</label><input type="number">
+<label>GI (0-3):</label><input type="number">
+</div>
+
+<!-- HUSBAND -->
+<div id="husband" class="section">
+<h2>Husband Weekly Log</h2>
+<label>Days >5 Interruptions:</label><input type="number">
+<label>Arguments >5min:</label><input type="number">
+<label>Walking Episodes/day:</label><input type="number">
+<label>Longest Walk (min):</label><input type="number">
+<label>Nights <6h Sleep:</label><input type="number">
+</div>
+
+<!-- DAUGHTER -->
+<div id="daughter" class="section">
+<h2>Daughter Weekly Log</h2>
+<label>Days Mum Calm:</label><input type="number">
+<label>Days Mum Interrupted >5:</label><input type="number">
+<label>Days Mum Very Upset:</label><input type="number">
+<label>Calmness (0-10):</label><input type="number">
+</div>
+
+<!-- CONSOLIDATION -->
+<div id="consolidation" class="section">
+<h2>Clinical Consolidation</h2>
+<label>Atomoxetine Dose:</label><input type="number">
+<label>Inattention Total:</label><input type="number">
+<label>Impulsivity Total:</label><input type="number">
+<label>Walking Avg Minutes:</label><input type="number">
+<label>BP Mean:</label><input type="text">
+<label>Pulse Mean:</label><input type="number">
+<label>Overall Trend:</label><textarea></textarea>
+</div>
+
+<script>
+function showSection(id) {
+    document.querySelectorAll('.section').forEach(sec => {
+        sec.classList.remove('active');
+    });
+    document.getElementById(id).classList.add('active');
+}
+
+function setLang(lang) {
+    if(lang === 'ar') {
+        document.documentElement.lang = 'ar';
+        document.documentElement.dir = 'rtl';
+        document.getElementById('title').innerText = 'نظام المتابعة الأسبوعي';
+    } else {
+        document.documentElement.lang = 'en';
+        document.documentElement.dir = 'ltr';
+        document.getElementById('title').innerText = 'Weekly Monitoring System';
+    }
+}
+</script>
+
+</body>
+</html>
